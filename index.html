@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#0a0b10" />
     <title>APEX FORMULA — Porto Aureo GP</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/apex-formula-play/assets/index-D26NcL9a.js"></script>
-    <link rel="stylesheet" crossorigin href="/apex-formula-play/assets/index-6bgm5o6N.css">
+    <script type="module" crossorigin src="/apex-formula-play/assets/index-wxQj_A8a.js"></script>
+    <link rel="stylesheet" crossorigin href="/apex-formula-play/assets/index-CfPtQz2g.css">
   </head>
   <body>
     <canvas id="view" aria-label="Porto Aureo Grand Prix"></canvas>
@@ -70,8 +70,18 @@
     <div id="info" hidden>
       <div id="top"></div>
       <div id="lap"></div>
-      <canvas id="map" width="360" height="320"></canvas>
-      <div id="extra"></div>
+      <canvas
+        id="map"
+        aria-label="출발선과 차량이 표시된 서킷 지도"
+        width="360"
+        height="320"
+      ></canvas>
+      <canvas
+        id="extra"
+        width="560"
+        height="408"
+        aria-label="회전계와 기어, 속도"
+      ></canvas>
     </div>
     <div id="lights" hidden></div>
     <div id="touch" hidden>
