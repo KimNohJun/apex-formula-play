@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#0a0b10" />
     <title>APEX FORMULA — Porto Aureo GP</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/apex-formula-play/assets/index-wxQj_A8a.js"></script>
-    <link rel="stylesheet" crossorigin href="/apex-formula-play/assets/index-CfPtQz2g.css">
+    <script type="module" crossorigin src="/apex-formula-play/assets/index-CyIj31_S.js"></script>
+    <link rel="stylesheet" crossorigin href="/apex-formula-play/assets/index-B4BI-vku.css">
   </head>
   <body>
     <canvas id="view" aria-label="Porto Aureo Grand Prix"></canvas>
@@ -29,6 +29,13 @@
       <section>
         <small id="tag">ITALIA　 /　 STREET CIRCUIT　 /　 3.20 KM</small>
         <h1 id="headline">PORTO<br />AUREO<span>.</span></h1>
+        <div id="classification" hidden>
+          <div id="personal"></div>
+          <table aria-label="퀵 레이스 결과">
+            <thead><tr><th>순위</th><th>차량</th><th>시간 / 간격</th><th>최고 랩</th></tr></thead>
+            <tbody id="places"></tbody>
+          </table>
+        </div>
         <div id="modes">
           <button data-mode="practice">자유 주행 <i>FREE PRACTICE</i></button>
           <button data-mode="trial">타임 트라이얼 <i>TIME TRIAL</i></button>
@@ -54,11 +61,21 @@
       <label
         >자동 해상도 조절<input id="adaptive" type="checkbox" checked
       /></label>
+      <label>조향 감도 · 키보드/터치<select id="sensitivity">
+        <option value="0.5">부드럽게</option>
+        <option value="0.4" selected>보통</option>
+        <option value="0.3">민감하게</option>
+      </select></label>
       <label>자동 변속<input id="automatic" type="checkbox" checked /></label>
+      <label>AI 난이도 · 출발 순위<select id="difficulty">
+        <option>쉬움 · P3</option>
+        <option selected>보통 · P6</option>
+        <option>어려움 · P6</option>
+      </select></label>
       <label>사운드<input id="sound" type="checkbox" checked /></label>
       <label>주행 정보 표시<input id="hud" type="checkbox" checked /></label>
       <p>
-        WASD 또는 방향키　 가속 · 제동 · 조향<br />정지 후 제동 유지　 후진<br />Q
+        WASD 또는 방향키　 가속 · 제동 · 조향<br />정지 후 제동을 놓고 다시 누르면 후진<br />Q
         / E　 변속　　M　 자동·수동 전환<br />C　 시점　　R　 복귀　　F　 전체
         화면<br />Esc　 일시정지　　H　 주행 정보
       </p>
@@ -69,7 +86,10 @@
     </dialog>
     <div id="info" hidden>
       <div id="top"></div>
-      <div id="lap"></div>
+      <div id="lap"><span id="times"></span><span id="delta"></span></div>
+      <div id="mini" role="group" aria-label="보조 속도와 기어">
+        <strong id="velocity"></strong> <small>KM/H</small> <b id="gear"></b>
+      </div>
       <canvas
         id="map"
         aria-label="출발선과 차량이 표시된 서킷 지도"
@@ -83,17 +103,34 @@
         aria-label="회전계와 기어, 속도"
       ></canvas>
     </div>
-    <div id="lights" hidden></div>
+    <div id="intro" hidden>
+      <button id="skip">건너뛰기 <span>››</span></button>
+    </div>
+    <div id="lights" role="img" hidden>
+      <span></span><span></span><span></span><span></span><span></span>
+      <b hidden>GO</b>
+    </div>
+    <div id="hint" hidden></div>
+    <div id="wrong" role="alert" hidden></div>
     <div id="touch" hidden>
       <div>
         <button data-key="ArrowLeft">◀</button
         ><button data-key="ArrowRight">▶</button>
       </div>
+      <div id="shifts" hidden>
+        <button data-action="KeyQ" aria-label="기어 −">−</button>
+        <button data-action="KeyE" aria-label="기어 +">+</button>
+      </div>
       <div>
         <button data-key="ArrowDown">제동</button
         ><button data-key="ArrowUp">가속</button>
       </div>
-      <button id="pause">Ⅱ</button>
+      <div id="actions">
+        <button data-action="KeyR">복귀</button>
+        <button data-action="KeyC">시점</button>
+        <button id="pause" aria-label="일시정지">Ⅱ</button>
+      </div>
+      <div id="rotate">넓은 시야로 달리려면 가로로 돌려주세요</div>
     </div>
   </body>
 </html>
